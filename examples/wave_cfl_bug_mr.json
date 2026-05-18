@@ -1,0 +1,11 @@
+{
+  "title": "Speed up wave equation demo",
+  "description": "Increase dt for an explicit 1D wave equation solver.",
+  "changed_files": ["sim/wave.py"],
+  "diff": "c = 1.0\ndx = 0.01\n- dt = 0.005\n+ dt = 0.0142\n",
+  "ci_log": "Basic no-NaN smoke test passed for 3 steps.",
+  "metadata": {
+    "mr_iid": "19",
+    "demo_case": "wave_cfl_bug"
+  }
+}

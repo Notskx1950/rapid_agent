@@ -1,0 +1,11 @@
+{
+  "title": "Refactor orbital radius input",
+  "description": "Use radius_km from scenario configs in the two-body orbital simulation with mu_m3_s2.",
+  "changed_files": ["sim/orbit.py"],
+  "diff": "- radius_m = radius_km * 1000.0\n+ radius_m = radius_km\n  acceleration = -mu_m3_s2 * r / norm(r)**3\n",
+  "ci_log": "Basic orbit smoke tests passed.",
+  "metadata": {
+    "mr_iid": "12",
+    "demo_case": "orbit_unit_bug"
+  }
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invariantguard"
+version = "0.1.0"
+description = "A minimal physics-aware CI agent MVP for scientific computing merge requests."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "InvariantGuard Hackathon Team" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+invariantguard = "invariantguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,11 @@
+{
+  "title": "Optimize heat solver boundary update",
+  "description": "The heat equation solver keeps no-flux boundaries but simplifies the edge update.",
+  "changed_files": ["sim/heat_solver.py", "tests/test_heat_smoke.py"],
+  "diff": "- u_next[0] = u[0] + alpha * (u[1] - u[0])\n- u_next[-1] = u[-1] + alpha * (u[-2] - u[-1])\n+ u_next[0] = 0.0\n+ u_next[-1] = 0.0\n",
+  "ci_log": "Basic unit tests passed. test_shape_preserved PASSED. test_no_nan PASSED.",
+  "metadata": {
+    "mr_iid": "7",
+    "demo_case": "heat_boundary_bug"
+  }
+}

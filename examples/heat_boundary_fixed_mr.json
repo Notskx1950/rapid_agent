@@ -1,0 +1,11 @@
+{
+  "title": "Restore conservative heat solver boundary update",
+  "description": "The no-flux heat equation boundary update is restored after invariant failure.",
+  "changed_files": ["sim/heat_solver.py", "tests/test_heat_mass_conservation.py"],
+  "diff": "- u_next[0] = 0.0\n- u_next[-1] = 0.0\n+ u_next[0] = u[0] + alpha * (u[1] - u[0])\n+ u_next[-1] = u[-1] + alpha * (u[-2] - u[-1])\n",
+  "ci_log": "Basic unit tests passed. Invariant tests passed.",
+  "metadata": {
+    "mr_iid": "8",
+    "demo_case": "heat_boundary_fixed"
+  }
+}
